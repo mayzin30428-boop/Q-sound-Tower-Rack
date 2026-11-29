@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#07080b">
+<title>Q SOUND & NA SOUND FULL TOWER RACK</title>
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #07080b;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Toolbar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    background: #11131a;
+    border-bottom: 1px solid #262b38;
+    flex-shrink: 0;
+  }
+  .t-btn {
+    border: 1px solid #353b4d;
+    background: #1d212b;
+    color: #eee;
+    border-radius: 8px;
+    padding: 9px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .t-btn:active { transform: scale(0.95); }
+  .t-btn.song {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    justify-content: flex-start;
+    background: #161922;
+  }
+  .t-btn.song span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .t-btn.fan {
+    background: #ffc400;
+    color: #111;
+    border-color: #ffe57f;
+  }
+  .t-btn.fan.spinning .fan-ico {
+    display: inline-block;
+    animation: spin 0.25s linear infinite;
+  }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+
+  /* Live Feedback Readout Bar */
+  .rack-subbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    background: #0c0e13;
+    border-bottom: 1px solid #1e222d;
+    font-size: 11px;
+    font-weight: 800;
+    color: #00e5ff;
+    flex-shrink: 0;
+  }
+
+  /* Scrollable Full Rack Tower */
+  .rack-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 6px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: repeating-linear-gradient(
+      0deg,
+      #090a0e,
+      #090a0e 14px,
+      #0d0f14 14px,
+      #0d0f14 16px
+    );
+  }
+
+  /* Hardware Chassis */
+  .chassis {
+    position: relative;
+    background: linear-gradient(180deg, #252932 0%, #16181e 18%, #101216 85%, #08090c 100%);
+    border: 1.5px solid #3a404e;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.12);
+    padding: 8px 14px;
+  }
+  .chassis::before, .chassis::after {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #888 20%, #222 85%);
+    color: #111;
+    font-size: 8px;
+    line-height: 9px;
+    text-align: center;
+    font-weight: bold;
+  }
+  .chassis::before { left: 3px; }
+  .chassis::after { right: 3px; }
+
+  .na-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+  .na-title {
+    font-size: 11px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.7px;
+  }
+  .na-hint {
+    font-size: 9px;
+    color: #ffab00;
+    font-weight: bold;
+  }
+
+  /* Unit 1: Power Distributor & Voltage Meter */
+  .pwr-dist {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .volt-box {
+    background: #020b12;
+    border: 1px solid #164461;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: 900;
+    color: #00e676;
+    text-shadow: 0 0 6px #00e676;
+  }
+  .pwr-leds {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00e676;
+    box-shadow: 0 0 6px #00e676;
+  }
+  .p-dot.warn { background: #ffea00; box-shadow: 0 0 6px #ffea00; }
+
+  /* Unit 2: NA SOUND 10-Band Graphic Equalizer */
+  .geq-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    background: #08090d;
+    border: 1px solid #262b38;
+    border-radius: 4px;
+    padding: 6px 4px;
+  }
+  .geq-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .geq-track {
+    width: 24px;
+    height: 76px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .geq-track::before {
+    content: '';
+    position: absolute;
+    width: 3px;
+    height: 100%;
+    background: #1d222e;
+    border-radius: 2px;
+  }
+  input[type="range"].v-fader {
+    -webkit-appearance: none;
+    width: 74px;
+    height: 22px;
+    background: transparent;
+    transform: rotate(-90deg);
+    cursor: pointer;
+    z-index: 2;
+  }
+  input[type="range"].v-fader::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 20px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #fff, #999);
+    border: 1.5px solid #ffab00;
+    box-shadow: 0 2px 4px #000;
+  }
+  .geq-hz {
+    font-size: 7px;
+    font-weight: 800;
+    color: #aaa;
+  }
+
+  /* Rotary Knobs Grid (NA SOUND Crossover & DSP) */
+  .knobs-grid-2d {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+  }
+  .k-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .k-cap {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #0a0a0a;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.95), inset 0 2px 3px rgba(255,255,255,0.55);
+    position: relative;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .k-cap::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    width: 2.5px;
+    height: 10px;
+    background: #fff;
+    transform: translateX(-50%);
+    border-radius: 1px;
+    box-shadow: 0 0 3px #000;
+  }
+  .k-cap.active-drag {
+    box-shadow: 0 0 12px #00e5ff, inset 0 2px 3px rgba(255,255,255,0.8);
+    border-color: #00e5ff;
+  }
+  .k-red { background: radial-gradient(circle at 30% 30%, #ff5252, #b71c1c); }
+  .k-yel { background: radial-gradient(circle at 30% 30%, #ffd740, #e65100); }
+  .k-grn { background: radial-gradient(circle at 30% 30%, #69f0ae, #1b5e20); }
+  .k-blu { background: radial-gradient(circle at 30% 30%, #448aff, #0d47a1); }
+  .k-pur { background: radial-gradient(circle at 30% 30%, #e040fb, #4a148c); }
+  .k-lbl {
+    font-size: 7.5px;
+    font-weight: 800;
+    color: #ccc;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .k-val {
+    font-size: 7px;
+    font-family: monospace;
+    color: #00e5ff;
+  }
+
+  /* Q SOUND 2D Power Amplifier Chassis */
+  .q-amp-chassis {
+    background: linear-gradient(180deg, #1c1f26 0%, #101216 50%, #090a0d 100%);
+    border: 1.5px solid #404656;
+    border-radius: 6px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.12);
+  }
+  .q-amp-chassis.off {
+    filter: brightness(0.45);
+  }
+
+  .amp-side {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+  .vents-top, .vents-bot {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 2px;
+  }
+  .v-slit {
+    height: 7px;
+    background: #040507;
+    border-right: 1px solid #2d323e;
+    border-bottom: 1px solid #2d323e;
+    border-radius: 1px;
+  }
+  .q-brand-plate {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 0;
+  }
+  .q-emblem {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffe57f, #ff6d00);
+    color: #000;
+    font-weight: 900;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 8px rgba(255, 171, 0, 0.6);
+    flex-shrink: 0;
+  }
+  .q-words {
+    display: flex;
+    flex-direction: column;
+  }
+  .q-main-txt {
+    font-size: 14px;
+    font-weight: 900;
+    color: #ffab00;
+    line-height: 1;
+  }
+  .q-sub-txt {
+    font-size: 7px;
+    font-weight: 800;
+    color: #ddd;
+    margin-top: 2px;
+  }
+
+  .amp-center-module {
+    background: #08090c;
+    border: 1.5px solid #2f3442;
+    border-radius: 5px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .vert-vu {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+    width: 8px;
+    height: 64px;
+    background: #020203;
+    padding: 1px;
+    border: 1px solid #1e222b;
+  }
+  .v-bar {
+    flex: 1;
+    background: #171d18;
+    border-radius: 1px;
+  }
+  .v-bar.g { background: #00e676; box-shadow: 0 0 4px #00e676; }
+  .v-bar.y { background: #ffea00; box-shadow: 0 0 4px #ffea00; }
+  .v-bar.r { background: #ff1744; box-shadow: 0 0 5px #ff1744; }
+
+  .center-face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .band-tag {
+    font-size: 8px;
+    font-weight: 900;
+    color: #ffab00;
+    background: rgba(255, 171, 0, 0.15);
+    border: 1px solid rgba(255, 171, 0, 0.4);
+    padding: 1px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.4px;
+  }
+
+  .bottom-knobs-switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ch-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .ch-knob {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #555c6e, #111318);
+    border: 2px solid #888;
+    position: relative;
+    cursor: pointer;
+    touch-action: none;
+    box-shadow: 0 3px 5px #000;
+  }
+  .ch-knob::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    width: 2.5px;
+    height: 10px;
+    background: #ffab00;
+    transform: translateX(-50%);
+  }
+  .ch-knob.active-drag {
+    border-color: #ffab00;
+    box-shadow: 0 0 12px #ffab00;
+  }
+  .ch-lbl {
+    font-size: 7px;
+    font-weight: 800;
+    color: #aaa;
+  }
+
+  .rocker-sw {
+    width: 24px;
+    height: 32px;
+    border-radius: 3px;
+    background: #380808;
+    border: 1.5px solid #666;
+    color: #ff8a80;
+    font-size: 8px;
+    font-weight: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 0;
+    cursor: pointer;
+  }
+  .rocker-sw.on {
+    background: linear-gradient(180deg, #ff1744, #b71c1c);
+    border-color: #ff8a80;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(255, 23, 68, 0.75);
+  }
+
+  .watt-plate {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 2px 0;
+  }
+  .watt-num {
+    font-size: 15px;
+    font-weight: 900;
+    color: #ffab00;
+    line-height: 1;
+  }
+  .watt-pro {
+    font-size: 6px;
+    font-weight: 800;
+    color: #ccc;
+    margin-top: 2px;
+    text-align: right;
+  }
+
+  /* Bottom Player Bar */
+  .bottom-player {
+    background: #11141d;
+    border-top: 1px solid #282e3d;
+    padding: 8px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .time-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-family: monospace;
+    color: #aaa;
+  }
+  .time-bar input[type="range"] {
+    flex: 1;
+    height: 6px;
+    accent-color: #ffab00;
+  }
+  .btn-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .p-btn-stop {
+    background: #222736;
+    border: 1px solid #3c4357;
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .p-btn-play {
+    flex: 1.5;
+    background: linear-gradient(180deg, #ffd740, #ffab00);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .vol-pill {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #191d28;
+    border: 1px solid #2e3446;
+    border-radius: 10px;
+    padding: 8px 9px;
+  }
+  .vol-pill input[type="range"] {
+    width: 100%;
+    accent-color: #00e676;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <button class="t-btn" onclick="resetAllFlat()">🔄 Reset</button>
+    <label class="t-btn song" for="audioFile">
+      🎵 <span id="songName">သီချင်းရွေးရန် နှိပ်ပါ...</span>
+    </label>
+    <input type="file" id="audioFile" accept="audio/*" style="display:none" onchange="loadSong(event)">
+    <button class="t-btn fan" id="fanBtn" onclick="toggleFan()">
+      <span class="fan-ico">☢️</span> ပန်ကာ
+    </button>
+  </div>
+
+  <!-- Live Feedback Readout -->
+  <div class="rack-subbar">
+    <span id="liveKnobReadout">👆 စက် ၁၀ လုံးလုံး ခလုတ်လှည့်/ဆွဲ ထိန်းချုပ်နိုင်ပါပြီ</span>
+    <span id="sysStatus" style="color:#00e676;">● 54,500W</span>
+  </div>
+
+  <!-- Scrollable Full Rack Tower (10 Hardware Units!) -->
+  <div class="rack-area">
+
+    <!-- UNIT 1: NA POWER DISTRIBUTOR & VOLTAGE CONDITIONER -->
+    <div class="chassis">
+      <div class="pwr-dist">
+        <span class="na-title">⚡ NA POWER — AC LINE CONDITIONER</span>
+        <div class="pwr-leds">
+          <div class="p-dot"></div><div class="p-dot"></div><div class="p-dot warn"></div>
+        </div>
+        <div class="volt-box" id="voltMeter">228V AC</div>
+      </div>
+    </div>
+
+    <!-- UNIT 2: NA SOUND 10-BAND GRAPHIC EQUALIZER -->
+    <div class="chassis">
+      <div class="na-bar">
+        <span class="na-title">NA SOUND — 10-BAND GRAPHIC EQ</span>
+        <span class="na-hint">တန်းလေးများ အပေါ်/အောက် ဆွဲညှိပါ</span>
+      </div>
+      <div class="geq-grid" id="geqGrid"></div>
+    </div>
+
+    <!-- UNIT 3: NA SOUND CROSSOVER / SUB PROCESSOR -->
+    <div class="chassis">
+      <div class="na-bar">
+        <span class="na-title">NA SOUND — 4-WAY CROSSOVER / SUB</span>
+        <span class="na-hint">ဘေ့စ်/ကြိမ်နှုန်း ဖြတ်စက်</span>
+      </div>
+      <div class="knobs-grid-2d">
+        <div class="k-item">
+          <div class="k-cap k-red" data-param="subBoost" data-min="-15" data-max="24" data-val="8" data-label="SUB BASS (ဘေ့စ်အနက်)"></div>
+          <span class="k-lbl">SUB</span>
+          <span class="k-val" id="val-subBoost">+8dB</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-red" data-param="subFreq" data-min="40" data-max="220" data-val="100" data-label="SUB FREQ (ဘေ့စ်လှိုင်း)"></div>
+          <span class="k-lbl">FREQ</span>
+          <span class="k-val" id="val-subFreq">100Hz</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-yel" data-param="lowPunch" data-min="-15" data-max="22" data-val="6" data-label="LOW PUNCH (ဘေ့စ်ထုချက်)"></div>
+          <span class="k-lbl">PUNCH</span>
+          <span class="k-val" id="val-lowPunch">+6dB</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-yel" data-param="lowMid" data-min="-15" data-max="18" data-val="0" data-label="LOW-MID (အသံထု)"></div>
+          <span class="k-lbl">L-MID</span>
+          <span class="k-val" id="val-lowMid">0dB</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-grn" data-param="vocalMid" data-min="-15" data-max="18" data-val="2" data-label="VOCAL (အဆိုသံ)"></div>
+          <span class="k-lbl">VOCAL</span>
+          <span class="k-val" id="val-vocalMid">+2dB</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-grn" data-param="presence" data-min="-15" data-max="18" data-val="3" data-label="CLARITY (အသံကြည်)"></div>
+          <span class="k-lbl">CLEAR</span>
+          <span class="k-val" id="val-presence">+3dB</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-blu" data-param="highTreb" data-min="-15" data-max="22" data-val="6" data-label="HIGH (အသံစူး)"></div>
+          <span class="k-lbl">HIGH</span>
+          <span class="k-val" id="val-highTreb">+6dB</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-blu" data-param="airSparkle" data-min="-15" data-max="22" data-val="5" data-label="AIR (တရှဲရှဲအသံ)"></div>
+          <span class="k-lbl">AIR</span>
+          <span class="k-val" id="val-airSparkle">+5dB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNIT 4: NA SOUND DIGITAL DSP / ECHO / COMPRESSOR -->
+    <div class="chassis">
+      <div class="na-bar">
+        <span class="na-title">NA SOUND — DSP / ECHO / LIMITER</span>
+        <span class="na-hint">ပဲ့တင် / အသံစစ် / မြန်နှုန်း</span>
+      </div>
+      <div class="knobs-grid-2d">
+        <div class="k-item">
+          <div class="k-cap k-red" data-param="lpfCut" data-min="400" data-max="20000" data-val="20000" data-label="LOW-PASS (အသံအုပ်/ဖွင့်)"></div>
+          <span class="k-lbl">LP-CUT</span>
+          <span class="k-val" id="val-lpfCut">20k</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-red" data-param="hpfCut" data-min="20" data-max="2500" data-val="20" data-label="HIGH-PASS (ဘေ့စ်ဖြတ်)"></div>
+          <span class="k-lbl">HP-CUT</span>
+          <span class="k-val" id="val-hpfCut">20Hz</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-yel" data-param="drive" data-min="0" data-max="100" data-val="10" data-label="DRIVE (စက်အားမြှင့်)"></div>
+          <span class="k-lbl">DRIVE</span>
+          <span class="k-val" id="val-drive">10%</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-pur" data-param="compThresh" data-min="-50" data-max="0" data-val="-12" data-label="LIMITER (အသံမကွဲအောင်ထိန်း)"></div>
+          <span class="k-lbl">LIMIT</span>
+          <span class="k-val" id="val-compThresh">-12dB</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-grn" data-param="echoMix" data-min="0" data-max="80" data-val="0" data-label="ECHO LEVEL (ပဲ့တင်သံ)"></div>
+          <span class="k-lbl">ECHO</span>
+          <span class="k-val" id="val-echoMix">0%</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-grn" data-param="echoTime" data-min="80" data-max="600" data-val="250" data-label="ECHO DELAY (ပဲ့တင်ကြာချိန်)"></div>
+          <span class="k-lbl">DELAY</span>
+          <span class="k-val" id="val-echoTime">250ms</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-blu" data-param="speed" data-min="70" data-max="130" data-val="100" data-label="SPEED (သီချင်းမြန်နှုန်း)"></div>
+          <span class="k-lbl">SPEED</span>
+          <span class="k-val" id="val-speed">1.0x</span>
+        </div>
+        <div class="k-item">
+          <div class="k-cap k-grn" data-param="masterOut" data-min="0" data-max="150" data-val="100" data-label="MASTER OUT (ပင်မအသံ)"></div>
+          <span class="k-lbl">MSTR</span>
+          <span class="k-val" id="val-masterOut">100%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNIT 5: Q SOUND 4500W (HIGH / TWEETER AMP) -->
+    <div class="q-amp-chassis" id="ampBox1">
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="q-brand-plate">
+          <div class="q-emblem">Q</div>
+          <div class="q-words">
+            <span class="q-main-txt">SOUND</span>
+            <span class="q-sub-txt">HIGH AMP</span>
+          </div>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+
+      <div class="amp-center-module">
+        <div class="vert-vu" id="vu1-L"></div>
+        <div class="center-face">
+          <span class="band-tag">HIGH / အသံစူးစက်</span>
+          <div class="bottom-knobs-switch">
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp1L" data-min="0" data-max="150" data-val="100" data-label="4500W HIGH CH-A"></div>
+              <span class="ch-lbl" id="val-amp1L">100%</span>
+            </div>
+            <div class="rocker-sw on" onclick="toggleAmp(this, 1)"><span>I</span><span>O</span></div>
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp1R" data-min="0" data-max="150" data-val="100" data-label="4500W HIGH CH-B"></div>
+              <span class="ch-lbl" id="val-amp1R">100%</span>
+            </div>
+          </div>
+        </div>
+        <div class="vert-vu" id="vu1-R"></div>
+      </div>
+
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="watt-plate">
+          <span class="watt-num">4500W</span>
+          <span class="watt-pro">TWEETER / HIGH</span>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+    </div>
+
+    <!-- UNIT 6: Q SOUND 7500W (MID / VOCAL AMP) -->
+    <div class="q-amp-chassis" id="ampBox2">
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="q-brand-plate">
+          <div class="q-emblem">Q</div>
+          <div class="q-words">
+            <span class="q-main-txt">SOUND</span>
+            <span class="q-sub-txt">MID AMP</span>
+          </div>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+
+      <div class="amp-center-module">
+        <div class="vert-vu" id="vu2-L"></div>
+        <div class="center-face">
+          <span class="band-tag" style="color:#69f0ae;border-color:rgba(105,240,174,0.4);">MID / အဆိုသံစက်</span>
+          <div class="bottom-knobs-switch">
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp2L" data-min="0" data-max="150" data-val="100" data-label="7500W MID CH-A"></div>
+              <span class="ch-lbl" id="val-amp2L">100%</span>
+            </div>
+            <div class="rocker-sw on" onclick="toggleAmp(this, 2)"><span>I</span><span>O</span></div>
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp2R" data-min="0" data-max="150" data-val="100" data-label="7500W MID CH-B"></div>
+              <span class="ch-lbl" id="val-amp2R">100%</span>
+            </div>
+          </div>
+        </div>
+        <div class="vert-vu" id="vu2-R"></div>
+      </div>
+
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="watt-plate">
+          <span class="watt-num">7500W</span>
+          <span class="watt-pro">MID / VOCAL</span>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+    </div>
+
+    <!-- UNIT 7: Q SOUND 7500W (LOW-MID KICK BASS AMP) -->
+    <div class="q-amp-chassis" id="ampBox3">
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="q-brand-plate">
+          <div class="q-emblem">Q</div>
+          <div class="q-words">
+            <span class="q-main-txt">SOUND</span>
+            <span class="q-sub-txt">KICK BASS</span>
+          </div>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+
+      <div class="amp-center-module">
+        <div class="vert-vu" id="vu3-L"></div>
+        <div class="center-face">
+          <span class="band-tag" style="color:#448aff;border-color:rgba(68,138,255,0.5);">KICK / ဘေ့စ်ထုစက်</span>
+          <div class="bottom-knobs-switch">
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp3L" data-min="0" data-max="160" data-val="105" data-label="7500W KICK CH-A"></div>
+              <span class="ch-lbl" id="val-amp3L">105%</span>
+            </div>
+            <div class="rocker-sw on" onclick="toggleAmp(this, 3)"><span>I</span><span>O</span></div>
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp3R" data-min="0" data-max="160" data-val="105" data-label="7500W KICK CH-B"></div>
+              <span class="ch-lbl" id="val-amp3R">105%</span>
+            </div>
+          </div>
+        </div>
+        <div class="vert-vu" id="vu3-R"></div>
+      </div>
+
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="watt-plate">
+          <span class="watt-num">7500W</span>
+          <span class="watt-pro">LOW-MID KICK</span>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+    </div>
+
+    <!-- UNIT 8: Q SOUND 15000W MONSTER SUBWOOFER AMP -->
+    <div class="q-amp-chassis" id="ampBox4" style="border-color:#ff5252;">
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="q-brand-plate">
+          <div class="q-emblem" style="background:radial-gradient(circle at 30% 30%, #ff8a80, #d50000);color:#fff;">Q</div>
+          <div class="q-words">
+            <span class="q-main-txt" style="color:#ff5252;">SOUND</span>
+            <span class="q-sub-txt">ULTRA SUB</span>
+          </div>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+
+      <div class="amp-center-module">
+        <div class="vert-vu" id="vu4-L"></div>
+        <div class="center-face">
+          <span class="band-tag" style="color:#ff5252;border-color:rgba(255,82,82,0.6);">SUB / ဘေ့စ်အိုးကြီး</span>
+          <div class="bottom-knobs-switch">
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp4L" data-min="0" data-max="180" data-val="120" data-label="15000W SUB CH-A"></div>
+              <span class="ch-lbl" id="val-amp4L">120%</span>
+            </div>
+            <div class="rocker-sw on" onclick="toggleAmp(this, 4)"><span>I</span><span>O</span></div>
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp4R" data-min="0" data-max="180" data-val="120" data-label="15000W SUB CH-B"></div>
+              <span class="ch-lbl" id="val-amp4R">120%</span>
+            </div>
+          </div>
+        </div>
+        <div class="vert-vu" id="vu4-R"></div>
+      </div>
+
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="watt-plate">
+          <span class="watt-num" style="color:#ff5252;">15000W</span>
+          <span class="watt-pro">HEAVY SUBWOOFER</span>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+    </div>
+
+    <!-- UNIT 9: Q SOUND 10000W INFRA BASS / EARTHQUAKE AMP -->
+    <div class="q-amp-chassis" id="ampBox5" style="border-color:#e040fb;">
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="q-brand-plate">
+          <div class="q-emblem" style="background:radial-gradient(circle at 30% 30%, #ea80fc, #aa00ff);color:#fff;">Q</div>
+          <div class="q-words">
+            <span class="q-main-txt" style="color:#e040fb;">SOUND</span>
+            <span class="q-sub-txt">INFRA BASS</span>
+          </div>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+
+      <div class="amp-center-module">
+        <div class="vert-vu" id="vu5-L"></div>
+        <div class="center-face">
+          <span class="band-tag" style="color:#e040fb;border-color:rgba(224,64,251,0.6);">INFRA / ဘေ့စ်တုန်ခါ</span>
+          <div class="bottom-knobs-switch">
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp5L" data-min="0" data-max="180" data-val="115" data-label="10000W INFRA CH-A"></div>
+              <span class="ch-lbl" id="val-amp5L">115%</span>
+            </div>
+            <div class="rocker-sw on" onclick="toggleAmp(this, 5)"><span>I</span><span>O</span></div>
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp5R" data-min="0" data-max="180" data-val="115" data-label="10000W INFRA CH-B"></div>
+              <span class="ch-lbl" id="val-amp5R">115%</span>
+            </div>
+          </div>
+        </div>
+        <div class="vert-vu" id="vu5-R"></div>
+      </div>
+
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="watt-plate">
+          <span class="watt-num" style="color:#e040fb;">10000W</span>
+          <span class="watt-pro">DEEP INFRA SUB</span>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+    </div>
+
+    <!-- UNIT 10: Q SOUND 10000W SUPER HORN / STAGE LINE AMP -->
+    <div class="q-amp-chassis" id="ampBox6" style="border-color:#00e5ff;">
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="q-brand-plate">
+          <div class="q-emblem" style="background:radial-gradient(circle at 30% 30%, #84ffff, #0091ea);color:#000;">Q</div>
+          <div class="q-words">
+            <span class="q-main-txt" style="color:#00e5ff;">SOUND</span>
+            <span class="q-sub-txt">SUPER HORN</span>
+          </div>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+
+      <div class="amp-center-module">
+        <div class="vert-vu" id="vu6-L"></div>
+        <div class="center-face">
+          <span class="band-tag" style="color:#00e5ff;border-color:rgba(0,229,255,0.6);">HORN / ဟွန်းသံကြည်</span>
+          <div class="bottom-knobs-switch">
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp6L" data-min="0" data-max="160" data-val="105" data-label="10000W HORN CH-A"></div>
+              <span class="ch-lbl" id="val-amp6L">105%</span>
+            </div>
+            <div class="rocker-sw on" onclick="toggleAmp(this, 6)"><span>I</span><span>O</span></div>
+            <div class="ch-box">
+              <div class="ch-knob" data-param="amp6R" data-min="0" data-max="160" data-val="105" data-label="10000W HORN CH-B"></div>
+              <span class="ch-lbl" id="val-amp6R">105%</span>
+            </div>
+          </div>
+        </div>
+        <div class="vert-vu" id="vu6-R"></div>
+      </div>
+
+      <div class="amp-side">
+        <div class="vents-top"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+        <div class="watt-plate">
+          <span class="watt-num" style="color:#00e5ff;">10000W</span>
+          <span class="watt-pro">PRO LINE HORN</span>
+        </div>
+        <div class="vents-bot"><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div><div class="v-slit"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Player Bar -->
+  <div class="bottom-player">
+    <div class="time-bar">
+      <span id="curTime">00:00</span>
+      <input type="range" id="seekBar" value="0" min="0" max="100" oninput="seekAudio()">
+      <span id="durTime">00:00</span>
+    </div>
+    <div class="btn-row">
+      <button class="p-btn-stop" onclick="stopAudio()">⏹</button>
+      <button class="p-btn-play" id="playBtn" onclick="togglePlay()">▶ သီချင်းဖွင့်မည်</button>
+      <div class="vol-pill">
+        <span>🔊</span>
+        <input type="range" id="volSlider" min="0" max="1.5" step="0.05" value="1.0" oninput="applyAllAudioParams()">
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" crossorigin="anonymous"></audio>
+
+<script>
+  // 10-Band Graphic EQ Setup
+  const geqFreqs = [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
+  const geqLabels = ['32', '64', '125', '250', '500', '1K', '2K', '4K', '8K', '16K'];
+  const geqValues = [4, 3, 1, 0, 0, 1, 2, 3, 4, 4];
+  let geqFilters = [];
+
+  const geqGrid = document.getElementById('geqGrid');
+  geqFreqs.forEach((hz, idx) => {
+    const col = document.createElement('div');
+    col.className = 'geq-col';
+    col.innerHTML = `
+      <div class="geq-track">
+        <input type="range" class="v-fader" min="-14" max="14" step="1" value="${geqValues[idx]}" oninput="onGeqChange(${idx}, this.value)">
+      </div>
+      <span class="geq-hz">${geqLabels[idx]}</span>
+    `;
+    geqGrid.appendChild(col);
+  });
+
+  function onGeqChange(idx, val) {
+    geqValues[idx] = parseFloat(val);
+    if (geqFilters[idx]) {
+      geqFilters[idx].gain.value = geqValues[idx];
+    }
+    readout.textContent = `🎚️ 10-BAND EQ (${geqLabels[idx]}Hz): ${val > 0 ? '+' : ''}${val} dB`;
+  }
+
+  // Build VU Bars for 6 Amplifiers
+  const vuIds = [
+    'vu1-L', 'vu1-R', 'vu2-L', 'vu2-R',
+    'vu3-L', 'vu3-R', 'vu4-L', 'vu4-R',
+    'vu5-L', 'vu5-R', 'vu6-L', 'vu6-R'
+  ];
+  vuIds.forEach(id => {
+    const el = document.getElementById(id);
+    for (let i = 0; i < 12; i++) {
+      const b = document.createElement('div');
+      b.className = 'v-bar';
+      el.appendChild(b);
+    }
+  });
+
+  // Central State for all Rotary Knobs
+  const params = {
+    subBoost: 8,
+    subFreq: 100,
+    lowPunch: 6,
+    lowMid: 0,
+    vocalMid: 2,
+    presence: 3,
+    highTreb: 6,
+    airSparkle: 5,
+    lpfCut: 20000,
+    hpfCut: 20,
+    drive: 10,
+    compThresh: -12,
+    echoMix: 0,
+    echoTime: 250,
+    speed: 100,
+    masterOut: 100,
+    amp1L: 100, amp1R: 100,
+    amp2L: 100, amp2R: 100,
+    amp3L: 105, amp3R: 105,
+    amp4L: 120, amp4R: 120,
+    amp5L: 115, amp5R: 115,
+    amp6L: 105, amp6R: 105
+  };
+
+  const ampStates = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true };
+  const ampWatts = { 1: 4500, 2: 7500, 3: 7500, 4: 15000, 5: 10000, 6: 10000 };
+  let fanOn = false;
+  let audioCtx, source, analyser, isSetup = false, animId;
+
+  // DSP & Crossover Nodes
+  let hpfNode, lpfNode, shaperNode, compNode, delayNode, delayFb, delayWet, masterGain;
+  let highSplit, midSplit, kickSplit, subSplit, infraSplit, hornSplit;
+  let subEq, punchEq, lowMidEq, vocalEq, presEq, highEq, airEq;
+  let amp1Gain, amp2Gain, amp3Gain, amp4Gain, amp5Gain, amp6Gain;
+
+  const audio = document.getElementById('audioPlayer');
+  const playBtn = document.getElementById('playBtn');
+  const readout = document.getElementById('liveKnobReadout');
+
+  function makeDistortionCurve(amount) {
+    const k = amount * 1.5;
+    const n = 44100;
+    const curve = new Float32Array(n);
+    for (let i = 0; i < n; ++i) {
+      const x = (i * 2) / n - 1;
+      curve[i] = k === 0 ? x : ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+    }
+    return curve;
+  }
+
+  function initAudio() {
+    if (isSetup) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+    source = audioCtx.createMediaElementSource(audio);
+
+    // 10-Band Graphic EQ Chain
+    let prevNode = source;
+    geqFilters = geqFreqs.map((hz, i) => {
+      const f = audioCtx.createBiquadFilter();
+      f.type = 'peaking';
+      f.frequency.value = hz;
+      f.Q.value = 1.4;
+      f.gain.value = geqValues[i];
+      prevNode.connect(f);
+      prevNode = f;
+      return f;
+    });
+
+    // Input Filters & Drive
+    hpfNode = audioCtx.createBiquadFilter();
+    hpfNode.type = 'highpass';
+
+    lpfNode = audioCtx.createBiquadFilter();
+    lpfNode.type = 'lowpass';
+
+    shaperNode = audioCtx.createWaveShaper();
+    shaperNode.oversample = '2x';
+
+    prevNode.connect(hpfNode);
+    hpfNode.connect(lpfNode);
+    lpfNode.connect(shaperNode);
+
+    // Amp 1 (4500W): HIGH (> 3500Hz)
+    highSplit = audioCtx.createBiquadFilter();
+    highSplit.type = 'highpass';
+    highSplit.frequency.value = 3500;
+    highEq = audioCtx.createBiquadFilter();
+    highEq.type = 'highshelf';
+    highEq.frequency.value = 4800;
+    airEq = audioCtx.createBiquadFilter();
+    airEq.type = 'highshelf';
+    airEq.frequency.value = 10000;
+    amp1Gain = audioCtx.createGain();
+
+    // Amp 2 (7500W): MID / VOCAL (350Hz - 3500Hz)
+    midSplit = audioCtx.createBiquadFilter();
+    midSplit.type = 'bandpass';
+    midSplit.frequency.value = 1200;
+    midSplit.Q.value = 0.6;
+    vocalEq = audioCtx.createBiquadFilter();
+    vocalEq.type = 'peaking';
+    vocalEq.frequency.value = 1400;
+    presEq = audioCtx.createBiquadFilter();
+    presEq.type = 'peaking';
+    presEq.frequency.value = 2800;
+    amp2Gain = audioCtx.createGain();
+
+    // Amp 3 (7500W): KICK BASS (90Hz - 350Hz)
+    kickSplit = audioCtx.createBiquadFilter();
+    kickSplit.type = 'bandpass';
+    kickSplit.frequency.value = 180;
+    kickSplit.Q.value = 0.8;
+    punchEq = audioCtx.createBiquadFilter();
+    punchEq.type = 'peaking';
+    punchEq.frequency.value = 130;
+    lowMidEq = audioCtx.createBiquadFilter();
+    lowMidEq.type = 'peaking';
+    lowMidEq.frequency.value = 280;
+    amp3Gain = audioCtx.createGain();
+
+    // Amp 4 (15000W): ULTRA SUBWOOFER (< 115Hz)
+    subSplit = audioCtx.createBiquadFilter();
+    subSplit.type = 'lowpass';
+    subSplit.frequency.value = 115;
+    subEq = audioCtx.createBiquadFilter();
+    subEq.type = 'lowshelf';
+    amp4Gain = audioCtx.createGain();
+
+    // Amp 5 (10000W): INFRA BASS (< 75Hz)
+    infraSplit = audioCtx.createBiquadFilter();
+    infraSplit.type = 'lowpass';
+    infraSplit.frequency.value = 75;
+    amp5Gain = audioCtx.createGain();
+
+    // Amp 6 (10000W): SUPER HORN (> 2200Hz)
+    hornSplit = audioCtx.createBiquadFilter();
+    hornSplit.type = 'highpass';
+    hornSplit.frequency.value = 2200;
+    amp6Gain = audioCtx.createGain();
+
+    // Sum & Limiter Compressor
+    masterGain = audioCtx.createGain();
+    compNode = audioCtx.createDynamicsCompressor();
+    compNode.ratio.value = 8;
+    compNode.attack.value = 0.005;
+    compNode.release.value = 0.15;
+
+    // Echo Send
+    delayNode = audioCtx.createDelay(1.0);
+    delayFb = audioCtx.createGain();
+    delayFb.gain.value = 0.42;
+    delayWet = audioCtx.createGain();
+
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 64;
+
+    // Connect 6 Bands
+    shaperNode.connect(highSplit);
+    highSplit.connect(highEq);
+    highEq.connect(airEq);
+    airEq.connect(amp1Gain);
+    amp1Gain.connect(masterGain);
+
+    shaperNode.connect(midSplit);
+    midSplit.connect(vocalEq);
+    vocalEq.connect(presEq);
+    presEq.connect(amp2Gain);
+    amp2Gain.connect(masterGain);
+
+    shaperNode.connect(kickSplit);
+    kickSplit.connect(punchEq);
+    punchEq.connect(lowMidEq);
+    lowMidEq.connect(amp3Gain);
+    amp3Gain.connect(masterGain);
+
+    shaperNode.connect(subSplit);
+    subSplit.connect(subEq);
+    subEq.connect(amp4Gain);
+    amp4Gain.connect(masterGain);
+
+    shaperNode.connect(infraSplit);
+    infraSplit.connect(amp5Gain);
+    amp5Gain.connect(masterGain);
+
+    shaperNode.connect(hornSplit);
+    hornSplit.connect(amp6Gain);
+    amp6Gain.connect(masterGain);
+
+    // Master -> Limiter -> Output + Echo
+    masterGain.connect(compNode);
+    compNode.connect(delayNode);
+    delayNode.connect(delayFb);
+    delayFb.connect(delayNode);
+    delayNode.connect(delayWet);
+    delayWet.connect(analyser);
+
+    compNode.connect(analyser);
+    analyser.connect(audioCtx.destination);
+
+    isSetup = true;
+    applyAllAudioParams();
+  }
+
+  function applyAllAudioParams() {
+    document.getElementById('val-subBoost').textContent = (params.subBoost > 0 ? '+' : '') + Math.round(params.subBoost) + 'dB';
+    document.getElementById('val-subFreq').textContent = Math.round(params.subFreq) + 'Hz';
+    document.getElementById('val-lowPunch').textContent = (params.lowPunch > 0 ? '+' : '') + Math.round(params.lowPunch) + 'dB';
+    document.getElementById('val-lowMid').textContent = (params.lowMid > 0 ? '+' : '') + Math.round(params.lowMid) + 'dB';
+    document.getElementById('val-vocalMid').textContent = (params.vocalMid > 0 ? '+' : '') + Math.round(params.vocalMid) + 'dB';
+    document.getElementById('val-presence').textContent = (params.presence > 0 ? '+' : '') + Math.round(params.presence) + 'dB';
+    document.getElementById('val-highTreb').textContent = (params.highTreb > 0 ? '+' : '') + Math.round(params.highTreb) + 'dB';
+    document.getElementById('val-airSparkle').textContent = (params.airSparkle > 0 ? '+' : '') + Math.round(params.airSparkle) + 'dB';
+
+    const lpfVal = Math.round(params.lpfCut);
+    document.getElementById('val-lpfCut').textContent = lpfVal >= 1000 ? (lpfVal / 1000).toFixed(1) + 'k' : lpfVal + 'Hz';
+    document.getElementById('val-hpfCut').textContent = Math.round(params.hpfCut) + 'Hz';
+    document.getElementById('val-drive').textContent = Math.round(params.drive) + '%';
+    document.getElementById('val-compThresh').textContent = Math.round(params.compThresh) + 'dB';
+    document.getElementById('val-echoMix').textContent = Math.round(params.echoMix) + '%';
+    document.getElementById('val-echoTime').textContent = Math.round(params.echoTime) + 'ms';
+    document.getElementById('val-speed').textContent = (params.speed / 100).toFixed(2) + 'x';
+    document.getElementById('val-masterOut').textContent = Math.round(params.masterOut) + '%';
+
+    document.getElementById('val-amp1L').textContent = Math.round(params.amp1L) + '%';
+    document.getElementById('val-amp1R').textContent = Math.round(params.amp1R) + '%';
+    document.getElementById('val-amp2L').textContent = Math.round(params.amp2L) + '%';
+    document.getElementById('val-amp2R').textContent = Math.round(params.amp2R) + '%';
+    document.getElementById('val-amp3L').textContent = Math.round(params.amp3L) + '%';
+    document.getElementById('val-amp3R').textContent = Math.round(params.amp3R) + '%';
+    document.getElementById('val-amp4L').textContent = Math.round(params.amp4L) + '%';
+    document.getElementById('val-amp4R').textContent = Math.round(params.amp4R) + '%';
+    document.getElementById('val-amp5L').textContent = Math.round(params.amp5L) + '%';
+    document.getElementById('val-amp5R').textContent = Math.round(params.amp5R) + '%';
+    document.getElementById('val-amp6L').textContent = Math.round(params.amp6L) + '%';
+    document.getElementById('val-amp6R').textContent = Math.round(params.amp6R) + '%';
+
+    audio.playbackRate = params.speed / 100;
+
+    if (!isSetup) return;
+
+    subEq.frequency.value = params.subFreq;
+    subEq.gain.value = params.subBoost;
+    punchEq.gain.value = params.lowPunch;
+    lowMidEq.gain.value = params.lowMid;
+    vocalEq.gain.value = params.vocalMid;
+    presEq.gain.value = params.presence;
+    highEq.gain.value = params.highTreb;
+    airEq.gain.value = params.airSparkle;
+
+    lpfNode.frequency.value = params.lpfCut;
+    hpfNode.frequency.value = params.hpfCut;
+    shaperNode.curve = makeDistortionCurve(params.drive);
+    compNode.threshold.value = params.compThresh;
+    delayWet.gain.value = (params.echoMix / 100) * 0.85;
+    delayNode.delayTime.value = params.echoTime / 1000;
+
+    amp1Gain.gain.value = ampStates[1] ? (((params.amp1L + params.amp1R) / 200) * 1.45) : 0;
+    amp2Gain.gain.value = ampStates[2] ? (((params.amp2L + params.amp2R) / 200) * 1.55) : 0;
+    amp3Gain.gain.value = ampStates[3] ? (((params.amp3L + params.amp3R) / 200) * 1.65) : 0;
+    amp4Gain.gain.value = ampStates[4] ? (((params.amp4L + params.amp4R) / 200) * 1.95) : 0;
+    amp5Gain.gain.value = ampStates[5] ? (((params.amp5L + params.amp5R) / 200) * 1.85) : 0;
+    amp6Gain.gain.value = ampStates[6] ? (((params.amp6L + params.amp6R) / 200) * 1.5) : 0;
+
+    const vol = parseFloat(document.getElementById('volSlider').value);
+    masterGain.gain.value = (params.masterOut / 100) * vol;
+  }
+
+  function setupRotaryKnobs() {
+    const allKnobs = document.querySelectorAll('.k-cap, .ch-knob');
+    allKnobs.forEach(knob => {
+      const pName = knob.dataset.param;
+      const min = parseFloat(knob.dataset.min);
+      const max = parseFloat(knob.dataset.max);
+      const initVal = parseFloat(knob.dataset.val);
+
+      function updateVisualAngle(val) {
+        const pct = (val - min) / (max - min);
+        knob.style.transform = `rotate(${-135 + pct * 270}deg)`;
+      }
+      updateVisualAngle(initVal);
+
+      let startY = 0;
+      let startVal = initVal;
+      let dragging = false;
+
+      const onStart = (clientY) => {
+        dragging = true;
+        startY = clientY;
+        startVal = params[pName];
+        knob.classList.add('active-drag');
+        if (!isSetup && audio.src) initAudio();
+        showReadout(knob, params[pName]);
+      };
+
+      const onMove = (clientY) => {
+        if (!dragging) return;
+        const deltaY = startY - clientY;
+        const range = max - min;
+        let nextVal = startVal + (deltaY / 130) * range;
+        nextVal = Math.max(min, Math.min(max, nextVal));
+        params[pName] = nextVal;
+        updateVisualAngle(nextVal);
+        applyAllAudioParams();
+        showReadout(knob, nextVal);
+      };
+
+      const onEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        knob.classList.remove('active-drag');
+      };
+
+      knob.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        onStart(e.touches[0].clientY);
+      }, { passive: false });
+
+      window.addEventListener('touchmove', (e) => {
+        if (dragging) onMove(e.touches[0].clientY);
+      }, { passive: true });
+
+      window.addEventListener('touchend', onEnd);
+
+      knob.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        onStart(e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (dragging) onMove(e.clientY);
+      });
+      window.addEventListener('mouseup', onEnd);
+    });
+  }
+
+  function showReadout(knob, val) {
+    const lbl = knob.dataset.label;
+    const pName = knob.dataset.param;
+    let display = Math.round(val);
+    if (pName === 'speed') display = (val / 100).toFixed(2) + 'x';
+    else if (pName.includes('Freq') || pName.includes('Cut')) display = Math.round(val) + ' Hz';
+    else if (pName === 'echoTime') display = Math.round(val) + ' ms';
+    else if (pName.includes('amp') || pName === 'drive' || pName === 'echoMix' || pName === 'masterOut') display = Math.round(val) + '%';
+    else display = (val > 0 ? '+' : '') + Math.round(val) + ' dB';
+
+    readout.textContent = `🎛️ ${lbl}: ${display}`;
+  }
+
+  function resetAllFlat() {
+    const defaults = {
+      subBoost: 0, subFreq: 100, lowPunch: 0, lowMid: 0,
+      vocalMid: 0, presence: 0, highTreb: 0, airSparkle: 0,
+      lpfCut: 20000, hpfCut: 20, drive: 0, compThresh: -12,
+      echoMix: 0, echoTime: 250, speed: 100, masterOut: 100,
+      amp1L: 100, amp1R: 100, amp2L: 100, amp2R: 100,
+      amp3L: 100, amp3R: 100, amp4L: 100, amp4R: 100,
+      amp5L: 100, amp5R: 100, amp6L: 100, amp6R: 100
+    };
+    Object.assign(params, defaults);
+    document.querySelectorAll('.k-cap, .ch-knob').forEach(knob => {
+      const pName = knob.dataset.param;
+      const min = parseFloat(knob.dataset.min);
+      const max = parseFloat(knob.dataset.max);
+      const pct = (params[pName] - min) / (max - min);
+      knob.style.transform = `rotate(${-135 + pct * 270}deg)`;
+    });
+    document.querySelectorAll('.v-fader').forEach((f, i) => {
+      f.value = 0;
+      geqValues[i] = 0;
+      if (geqFilters[i]) geqFilters[i].gain.value = 0;
+    });
+    applyAllAudioParams();
+    readout.textContent = '🔄 စက် ၁၀ လုံးလုံး ပုံမှန် (FLAT) ပြန်ထားပြီးပါပြီ';
+  }
+
+  function loadSong(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    audio.src = URL.createObjectURL(file);
+    document.getElementById('songName').textContent = file.name;
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    audio.play();
+    playBtn.textContent = '⏸ ခဏရပ်မည်';
+    startVU();
+  }
+
+  function togglePlay() {
+    if (!audio.src) {
+      document.getElementById('audioFile').click();
+      return;
+    }
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (audio.paused) {
+      audio.play();
+      playBtn.textContent = '⏸ ခဏရပ်မည်';
+      startVU();
+    } else {
+      audio.pause();
+      playBtn.textContent = '▶ ဆက်ဖွင့်မည်';
+    }
+  }
+
+  function stopAudio() {
+    audio.pause();
+    audio.currentTime = 0;
+    playBtn.textContent = '▶ သီချင်းဖွင့်မည်';
+    vuIds.forEach(clearVU);
+  }
+
+  function toggleAmp(sw, id) {
+    ampStates[id] = !ampStates[id];
+    const box = document.getElementById('ampBox' + id);
+    if (ampStates[id]) {
+      sw.classList.add('on');
+      box.classList.remove('off');
+    } else {
+      sw.classList.remove('on');
+      box.classList.add('off');
+      clearVU('vu' + id + '-L');
+      clearVU('vu' + id + '-R');
+    }
+    applyAllAudioParams();
+    let totalW = 0;
+    for (let k = 1; k <= 6; k++) if (ampStates[k]) totalW += ampWatts[k];
+    document.getElementById('sysStatus').textContent = totalW > 0 ? `● ${totalW.toLocaleString()}W` : '○ OFF';
+    document.getElementById('sysStatus').style.color = totalW > 0 ? '#00e676' : '#ff5252';
+  }
+
+  let fanOsc, fanGain;
+  function toggleFan() {
+    fanOn = !fanOn;
+    const btn = document.getElementById('fanBtn');
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (fanOn) {
+      btn.classList.add('spinning');
+      readout.textContent = '❄️ အအေးပေး ပန်ကာ ဖွင့်ထားပါသည်';
+      fanOsc = audioCtx.createOscillator();
+      fanGain = audioCtx.createGain();
+      fanOsc.type = 'sawtooth';
+      fanOsc.frequency.value = 60;
+      fanGain.gain.value = 0.015;
+      fanOsc.connect(fanGain);
+      fanGain.connect(audioCtx.destination);
+      fanOsc.start();
+    } else {
+      btn.classList.remove('spinning');
+      if (fanOsc) { try { fanOsc.stop(); } catch(e) {} }
+      readout.textContent = '❄️ အအေးပေး ပန်ကာ ပိတ်လိုက်ပါပြီ';
+    }
+  }
+
+  function clearVU(id) {
+    const bars = document.getElementById(id).children;
+    for (let i = 0; i < bars.length; i++) bars[i].className = 'v-bar';
+  }
+
+  function drawVU(id, level) {
+    const bars = document.getElementById(id).children;
+    for (let i = 0; i < bars.length; i++) {
+      bars[i].className = 'v-bar';
+      if (i < level) {
+        if (i < 7) bars[i].classList.add('g');
+        else if (i < 10) bars[i].classList.add('y');
+        else bars[i].classList.add('r');
+      }
+    }
+  }
+
+  function startVU() {
+    if (animId) cancelAnimationFrame(animId);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    const voltEl = document.getElementById('voltMeter');
+
+    function loop() {
+      animId = requestAnimationFrame(loop);
+      if (audio.paused) {
+        vuIds.forEach(clearVU);
+        voltEl.textContent = '228V AC';
+        return;
+      }
+      analyser.getByteFrequencyData(data);
+      let sub = 0, kick = 0, mid = 0, high = 0;
+      for (let i = 0; i < 3; i++) sub += data[i];
+      for (let i = 3; i < 7; i++) kick += data[i];
+      for (let i = 7; i < 16; i++) mid += data[i];
+      for (let i = 16; i < 28; i++) high += data[i];
+
+      const l1 = Math.min(12, Math.round(((high / 12) / 18) * (params.amp1L / 100)));
+      const r1 = Math.min(12, Math.round(((high / 12) / 18) * (params.amp1R / 100)));
+      const l2 = Math.min(12, Math.round(((mid / 9) / 18) * (params.amp2L / 100)));
+      const r2 = Math.min(12, Math.round(((mid / 9) / 18) * (params.amp2R / 100)));
+      const l3 = Math.min(12, Math.round(((kick / 4) / 18) * (params.amp3L / 100)));
+      const r3 = Math.min(12, Math.round(((kick / 4) / 18) * (params.amp3R / 100)));
+      const l4 = Math.min(12, Math.round(((sub / 3) / 18) * (params.amp4L / 100)));
+      const r4 = Math.min(12, Math.round(((sub / 3) / 18) * (params.amp4R / 100)));
+      const l5 = Math.min(12, Math.round(((sub / 2) / 18) * (params.amp5L / 100)));
+      const r5 = Math.min(12, Math.round(((sub / 2) / 18) * (params.amp5R / 100)));
+      const l6 = Math.min(12, Math.round(((high / 10) / 18) * (params.amp6L / 100)));
+      const r6 = Math.min(12, Math.round(((high / 10) / 18) * (params.amp6R / 100)));
+
+      if (ampStates[1]) { drawVU('vu1-L', l1); drawVU('vu1-R', r1); }
+      if (ampStates[2]) { drawVU('vu2-L', l2); drawVU('vu2-R', r2); }
+      if (ampStates[3]) { drawVU('vu3-L', l3); drawVU('vu3-R', r3); }
+      if (ampStates[4]) { drawVU('vu4-L', l4); drawVU('vu4-R', r4); }
+      if (ampStates[5]) { drawVU('vu5-L', l5); drawVU('vu5-R', r5); }
+      if (ampStates[6]) { drawVU('vu6-L', l6); drawVU('vu6-R', r6); }
+
+      const drop = Math.floor((sub / 3) / 45);
+      voltEl.textContent = (228 - drop) + 'V AC';
+    }
+    loop();
+  }
+
+  audio.addEventListener('timeupdate', () => {
+    if (!audio.duration) return;
+    document.getElementById('seekBar').value = (audio.currentTime / audio.duration) * 100;
+    document.getElementById('curTime').textContent = fmt(audio.currentTime);
+    document.getElementById('durTime').textContent = fmt(audio.duration);
+  });
+
+  function seekAudio() {
+    if (!audio.duration) return;
+    audio.currentTime = (document.getElementById('seekBar').value / 100) * audio.duration;
+  }
+
+  function fmt(s) {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
+  setupRotaryKnobs();
+  applyAllAudioParams();
+</script>
+</body>
+</html>
